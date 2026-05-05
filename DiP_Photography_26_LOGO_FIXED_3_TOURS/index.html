@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DiP Photography 26 | Luxury Real Estate Media</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #050505;
+      color: #fff;
+      line-height: 1.6;
+    }
+    .gold { color: #d4af37; }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5,5,5,.94);
+      border-bottom: 1px solid rgba(212,175,55,.32);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      backdrop-filter: blur(10px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid rgba(212,175,55,.55);
+      background: #111;
+    }
+    .brand span {
+      color: #d4af37;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    nav a {
+      color: #eee;
+      text-decoration: none;
+      margin: 0 8px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      letter-spacing: .5px;
+    }
+    header {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 70px 20px;
+      background:
+        linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.90)),
+        radial-gradient(circle at top, rgba(212,175,55,.34), transparent 38%),
+        linear-gradient(135deg, #111, #030303);
+    }
+    .hero {
+      max-width: 980px;
+    }
+    .hero-logo {
+      width: 135px;
+      height: 135px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid rgba(212,175,55,.65);
+      padding: 10px;
+      background: rgba(0,0,0,.65);
+      box-shadow: 0 0 35px rgba(212,175,55,.25);
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(44px, 8vw, 92px);
+      color: #d4af37;
+      margin: 0;
+      letter-spacing: 2px;
+      line-height: 1.05;
+    }
+    .subhead {
+      font-family: Arial, Helvetica, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: clamp(14px, 2.2vw, 20px);
+      color: #f3e3a2;
+      margin: 18px 0;
+    }
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto 30px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 18px;
+      color: #e8e8e8;
+    }
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #f3dc83, #d4af37, #9b7417);
+      color: #050505;
+      padding: 15px 30px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 800;
+      margin: 8px;
+      border: 1px solid #d4af37;
+      box-shadow: 0 10px 25px rgba(212,175,55,.18);
+    }
+    .btn.secondary {
+      background: transparent;
+      color: #d4af37;
+      border: 1px solid rgba(212,175,55,.75);
+    }
+    section {
+      border-top: 1px solid rgba(212,175,55,.22);
+    }
+    .container {
+      max-width: 1180px;
+      margin: auto;
+      padding: 70px 22px;
+    }
+    h2 {
+      text-align: center;
+      color: #d4af37;
+      font-size: 42px;
+      margin: 0 0 12px;
+      letter-spacing: 1px;
+    }
+    .section-note {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 34px;
+      color: #cfcfcf;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: linear-gradient(145deg, #151515, #080808);
+      border: 1px solid rgba(212,175,55,.35);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.45);
+    }
+    .card h3 {
+      color: #d4af37;
+      margin-top: 0;
+      font-size: 25px;
+    }
+    .price {
+      font-size: 36px;
+      font-weight: 900;
+      color: #fff;
+      margin: 8px 0 12px;
+    }
+    .tour-box {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid rgba(212,175,55,.45);
+      box-shadow: 0 20px 55px rgba(0,0,0,.55);
+      background: #111;
+    }
+    .tour-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .photo-placeholder {
+      min-height: 230px;
+      border-radius: 20px;
+      border: 1px solid rgba(212,175,55,.35);
+      background:
+        linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.75)),
+        radial-gradient(circle at top, rgba(212,175,55,.22), #111 58%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #d4af37;
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 20px;
+    }
+    .highlight {
+      background: linear-gradient(135deg, #181818, #050505);
+      border: 1px solid rgba(212,175,55,.38);
+      border-radius: 26px;
+      padding: 34px;
+      text-align: center;
+      box-shadow: 0 20px 55px rgba(0,0,0,.5);
+    }
+    form {
+      display: grid;
+      gap: 15px;
+      text-align: left;
+      max-width: 820px;
+      margin: 0 auto;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    label { color: #d4af37; font-weight: 800; }
+    input, select, textarea {
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(212,175,55,.42);
+      background: #090909;
+      color: white;
+      font-size: 16px;
+    }
+    textarea { min-height: 130px; }
+    .two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 15px;
+    }
+    .small {
+      color: #aaa;
+      font-size: 14px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    footer {
+      text-align: center;
+      padding: 34px 18px;
+      background: #030303;
+      border-top: 1px solid rgba(212,175,55,.3);
+      color: #bbb;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <img src="assets/logo.png" alt="DiP Photography 26 Logo">
+    <span>DiP Photography 26</span>
+  </div>
+  <div>
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#tours">Tours</a>
+    <a href="#photos">Photos</a>
+    <a href="#booking">Book Now</a>
+  </div>
+</nav>
+
+<header>
+  <div class="hero">
+    <img class="hero-logo" src="assets/logo.png" alt="DiP Photography 26 Logo">
+    <h1>Luxury Real Estate Media</h1>
+    <div class="subhead">Photography • 360° Virtual Tours • Listing Marketing</div>
+    <p>High-end property visuals for agents, homeowners, investors, rentals, and luxury listings throughout Tampa Bay & surrounding areas.</p>
+    <a class="btn" href="#booking">Book a Shoot</a>
+    <a class="btn secondary" href="#tours">View Virtual Tours</a>
+  </div>
+</header>
+
+<section id="services">
+  <div class="container">
+    <h2>Premium Services</h2>
+    <p class="section-note">Designed to help listings look polished, professional, and ready to sell.</p>
+    <div class="grid">
+      <div class="card"><h3>Real Estate Photography</h3><p>Clean, bright MLS-ready listing photos with a luxury presentation.</p></div>
+      <div class="card"><h3>360° Virtual Tours</h3><p>Interactive walkthroughs clients can share by link, QR code, email, or text.</p></div>
+      <div class="card"><h3>Twilight Editing</h3><p>Premium day-to-dusk edits that create warm, high-end curb appeal.</p></div>
+      <div class="card"><h3>Listing Marketing</h3><p>QR code delivery, online links, and branded media for social sharing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <h2>Luxury Packages</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Basic Listing</h3>
+        <div class="price">$200+</div>
+        <p>Best for smaller listings and simple photo coverage.</p>
+      </div>
+      <div class="card">
+        <h3>Virtual Tour</h3>
+        <div class="price">$350+</div>
+        <p>Includes 360° tour setup and a professional shareable tour link.</p>
+      </div>
+      <div class="card">
+        <h3>Large Property</h3>
+        <div class="price">Custom</div>
+        <p>For homes over 5,000 sq ft, luxury properties, or commercial spaces.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tours">
+  <div class="container">
+    <h2>Virtual Tour Portfolio</h2>
+    <p class="section-note">Three luxury 360° virtual tour portfolio spaces. Tour 1 is live now. Send me two more Panoee links and I can activate Tour 2 and Tour 3.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Virtual Tour 1</h3>
+        <div class="tour-box">
+          <iframe src="https://tour.panoee.net/69f61e6cc2c5712f8c3b343b" allowfullscreen="true" loading="lazy"></iframe>
+        </div>
+        <p style="text-align:center;"><a class="btn" href="https://tour.panoee.net/69f61e6cc2c5712f8c3b343b" target="_blank" rel="noopener">Open Full Screen</a></p>
+      </div>
+
+      <div class="card">
+        <h3>Virtual Tour 2</h3>
+        <div class="photo-placeholder">Ready for your second Panoee tour link</div>
+        <p style="text-align:center;"><a class="btn secondary" href="#booking">Request Tour</a></p>
+      </div>
+
+      <div class="card">
+        <h3>Virtual Tour 3</h3>
+        <div class="photo-placeholder">Ready for your third Panoee tour link</div>
+        <p style="text-align:center;"><a class="btn secondary" href="#booking">Request Tour</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="photos">
+  <div class="container">
+    <h2>Photo Portfolio</h2>
+    <p class="section-note">Replace these placeholders with your real listing photos.</p>
+
+    <div class="gallery">
+      <div class="photo-placeholder">Add photo1.jpg</div>
+      <div class="photo-placeholder">Add photo2.jpg</div>
+      <div class="photo-placeholder">Add photo3.jpg</div>
+      <div class="photo-placeholder">Add photo4.jpg</div>
+      <div class="photo-placeholder">Add photo5.jpg</div>
+      <div class="photo-placeholder">Add photo6.jpg</div>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="container">
+    <h2>Book Your Listing Shoot</h2>
+    <div class="highlight">
+      <p>Submit your property details and preferred appointment date.</p>
+
+      <form onsubmit="sendBookingEmail(); return false;">
+        <div class="two">
+          <div>
+            <label>Your Name</label>
+            <input id="name" required placeholder="Full name">
+          </div>
+          <div>
+            <label>Phone Number</label>
+            <input id="phone" required placeholder="Call or text number">
+          </div>
+        </div>
+
+        <div class="two">
+          <div>
+            <label>Email</label>
+            <input id="email" type="email" required placeholder="Your email">
+          </div>
+          <div>
+            <label>Preferred Date</label>
+            <input id="date" type="date">
+          </div>
+        </div>
+
+        <label>Property Address</label>
+        <input id="address" required placeholder="Property address">
+
+        <div class="two">
+          <div>
+            <label>Property Size</label>
+            <select id="size">
+              <option>Under 2,000 sq ft</option>
+              <option>2,000 - 3,500 sq ft</option>
+              <option>3,500 - 5,000 sq ft</option>
+              <option>Over 5,000 sq ft</option>
+            </select>
+          </div>
+          <div>
+            <label>Service Needed</label>
+            <select id="service">
+              <option>Real Estate Photography</option>
+              <option>360° Virtual Tour</option>
+              <option>Photography + Virtual Tour</option>
+              <option>Twilight Editing</option>
+              <option>Custom Package</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Notes</label>
+        <textarea id="notes" placeholder="Gate code, lockbox info, deadlines, special requests, etc."></textarea>
+
+        <button class="btn" type="submit">Submit Booking Request</button>
+        <p class="small">Replace Fdip70@yahoo.com and +10000000000 with your real contact info.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong class="gold">DiP Photography 26</strong></p>
+  <p>Tampa Bay & Surrounding Areas</p>
+  <p class="small">© 2026 DiP Photography 26. All rights reserved.</p>
+</footer>
+
+<script>
+function sendBookingEmail() {
+  const businessEmail = "Fdip70@yahoo.com";
+  const name = document.getElementById("name").value;
+  const phone = document.getElementById("phone").value;
+  const email = document.getElementById("email").value;
+  const date = document.getElementById("date").value;
+  const address = document.getElementById("address").value;
+  const size = document.getElementById("size").value;
+  const service = document.getElementById("service").value;
+  const notes = document.getElementById("notes").value;
+
+  const subject = encodeURIComponent("New Luxury Booking Request - DiP Photography 26");
+  const body = encodeURIComponent(
+    "New Booking Request\n\n" +
+    "Name: " + name + "\n" +
+    "Phone: " + phone + "\n" +
+    "Email: " + email + "\n" +
+    "Preferred Date: " + date + "\n" +
+    "Property Address: " + address + "\n" +
+    "Property Size: " + size + "\n" +
+    "Service Needed: " + service + "\n\n" +
+    "Notes:\n" + notes
+  );
+
+  window.location.href = "mailto:" + businessEmail + "?subject=" + subject + "&body=" + body;
+}
+</script>
+
+</body>
+</html>
